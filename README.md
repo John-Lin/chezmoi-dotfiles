@@ -4,37 +4,41 @@ This repository manages Tig and Ghostty settings with [chezmoi](https://www.chez
 
 ## Set up a machine
 
-Install chezmoi and the apps you use. Clone the source repository and preview the changes.
+Install chezmoi and the apps you use. Clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
+
+On Linux, follow [Load the Ghostty settings on Linux](#load-the-ghostty-settings-on-linux) instead of the macOS steps below. On macOS, chezmoi manages `~/.config/ghostty/config` and `~/.config/ghostty/keybindings.conf`.
+
+If Stow manages the macOS Ghostty files, run `stow -D -t "$HOME" ghostty` from the old [dotfiles checkout](https://github.com/John-Lin/dotfiles) before you update that checkout. Review the diff for local changes you want to keep before you apply.
+
 	chezmoi diff
-
-Review the diff for local changes you want to keep. On macOS, chezmoi manages `~/.config/ghostty/config` and `~/.config/ghostty/keybindings.conf`. On Linux, chezmoi manages only `~/.config/ghostty/custom.conf`.
-
-If Stow manages the macOS Ghostty files, run `stow -D -t "$HOME" ghostty` from the old [dotfiles checkout](https://github.com/John-Lin/dotfiles) before you update that checkout. Apply when the diff shows the configuration you want.
-
 	chezmoi apply
 
 ## Load the Ghostty settings on Linux
 
-Keep your main `~/.config/ghostty/config`. If it does not already load `custom.conf`, add this line at the end of the main config:
+Chezmoi installs only `custom.conf` for Ghostty on Linux. Keep your main `~/.config/ghostty/config`. If it does not already load `custom.conf`, add this line at the end of the main config:
 
 	config-file = ?"~/.config/ghostty/custom.conf"
 
 If `~/.config` or `~/.config/ghostty` is a symlink, chezmoi skips Ghostty. Check where the link points. If Stow linked the directory to the old Ghostty package, save the main config and any local Ghostty files outside that link. Run `stow -D -t "$HOME" ghostty-linux` from the old dotfiles checkout before updating it. Restore the saved files under a real `~/.config/ghostty` directory before applying.
 
-If Stow linked only `custom.conf`, review the replacement and apply just that file:
+With `~/.config/ghostty` in place, preview and apply the files. Use `--exclude=dirs` to keep existing directory permissions. If Stow linked only `custom.conf`, the diff should show a symlink replaced by a regular file.
 
-	chezmoi diff ~/.config/ghostty/custom.conf
-	chezmoi apply ~/.config/ghostty/custom.conf
+	chezmoi diff --exclude=dirs
+	chezmoi apply --exclude=dirs
 
 Reload Ghostty to load the settings.
 
 ## Sync changes
 
-Pull and apply updates on each machine.
+On macOS, pull and apply updates:
 
 	chezmoi update
+
+On Linux, leave directory permissions alone:
+
+	chezmoi update --exclude=dirs
 
 ## Edit the Tig configuration
 
