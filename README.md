@@ -1,15 +1,17 @@
 # Dotfiles
 
-This repository manages `~/.tigrc` with [chezmoi](https://www.chezmoi.io/).
+This repository manages Tig and macOS Ghostty settings with [chezmoi](https://www.chezmoi.io/).
 
-## Install the Tig configuration
+## Set up a machine
 
-Install Tig and chezmoi. Clone the source repository and preview the changes.
+Install chezmoi and the apps you use. Clone the source repository and preview the changes.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 	chezmoi diff
 
-If you already have a `~/.tigrc`, review the diff for local changes you want to keep. Apply when the diff shows the configuration you want.
+Review the diff for local changes you want to keep. On macOS, chezmoi manages `~/.config/ghostty/config` and `~/.config/ghostty/keybindings.conf`. Linux machines keep their existing Ghostty configuration.
+
+If Stow manages the macOS Ghostty files, run `stow -D -t "$HOME" ghostty` from the old [dotfiles checkout](https://github.com/John-Lin/dotfiles) before you update that checkout. Apply when the diff shows the configuration you want.
 
 	chezmoi apply
 
