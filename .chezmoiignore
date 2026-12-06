@@ -7,7 +7,8 @@ docs/**
 nvim-lazy-lock.json
 prek.toml
 
-# Collect the targets the README platform table leaves unmanaged on this OS.
+# Targets are shared across macOS and Linux unless excluded here.
+# Collect the exceptions from the README platform table.
 {{ $isMac := eq .chezmoi.os "darwin" }}
 {{ $skipped := list }}
 {{ if not $isMac }}

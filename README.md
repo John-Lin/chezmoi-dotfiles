@@ -14,6 +14,7 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 | Zsh | Default | Not managed |
 | [Neovim](docs/neovim.md) | Default | Default |
 | [Pi instructions](docs/pi.md) | Default | Default |
+| [APM user manifest](docs/apm.md) | Default | Default |
 
 Default files are managed unless you exclude them with `localIgnore`.
 
