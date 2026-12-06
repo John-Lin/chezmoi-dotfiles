@@ -30,6 +30,17 @@ With `~/.config/ghostty` in place, preview and apply the files. Use `--exclude=d
 
 Reload Ghostty to load the settings.
 
+## Choose what to sync on each machine
+
+Set `localIgnore` in `~/.config/chezmoi/chezmoi.toml`. Do not commit this file. Each pattern matches a path relative to your home directory. For example, skip Ghostty on a machine:
+
+	[data]
+	localIgnore = [".config/ghostty", ".config/ghostty/**"]
+
+To allow only specific files, start with `**`. Add a `!` pattern for each file and its parent directories. Use exact paths because `!` can override the shared rules.
+
+Run `chezmoi managed --include=files` to check the file list. Ignoring a file stops updates without removing the file from your home directory.
+
 ## Sync changes
 
 On macOS, pull and apply updates:

@@ -22,3 +22,7 @@ README.md
 .config/ghostty
 .config/ghostty/**
 {{ end }}
+
+{{ range (get . "localIgnore" | default (list)) }}
+{{ . }}
+{{ end }}
