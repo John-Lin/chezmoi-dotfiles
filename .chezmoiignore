@@ -40,7 +40,7 @@ prek.toml
 {{ range splitList "\n" . }}
 {{ $pattern := trim . }}
 {{ if hasPrefix "!" $pattern }}
-{{ fail (printf "localIgnore: remove opt-in %q; only exclusions are supported" $pattern) }}
+{{ fail (printf "localIgnore: opt-in %q is not supported; replace the entire allowlist (a '**' entry plus '!' entries) with exclusions" $pattern) }}
 {{ end }}
 {{ . }}
 {{ end }}
