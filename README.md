@@ -24,7 +24,6 @@ Install chezmoi and clone the source repository.
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
 If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine) before you apply.
-If you have local Pi instructions, [restore them](docs/pi.md#migrate-personal-instructions) before applying.
 
 On macOS, review the diff before you apply.
 
