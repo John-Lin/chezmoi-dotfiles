@@ -1,6 +1,6 @@
 # Dotfiles
 
-This repository manages Tig and Ghostty settings with [chezmoi](https://www.chezmoi.io/).
+This repository manages Tig, Ghostty, AeroSpace, and Borders settings with [chezmoi](https://www.chezmoi.io/).
 
 ## Set up a machine
 
@@ -8,12 +8,25 @@ Install chezmoi and the apps you use. Clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
-On Linux, follow [Load the Ghostty settings on Linux](#load-the-ghostty-settings-on-linux) instead of the macOS steps below. On macOS, chezmoi manages `~/.config/ghostty/config` and `~/.config/ghostty/keybindings.conf`.
+On Linux, follow [Load the Ghostty settings on Linux](#load-the-ghostty-settings-on-linux) instead of the macOS steps below. On macOS, chezmoi also manages `~/.config/aerospace/aerospace.toml` and `~/.config/borders/bordersrc`.
 
-If Stow manages the macOS Ghostty files, run `stow -D -t "$HOME" ghostty` from the old [dotfiles checkout](https://github.com/John-Lin/dotfiles) before you update that checkout. Review the diff for local changes you want to keep before you apply.
+If Stow manages the macOS Ghostty files, run `stow -D -t "$HOME" ghostty` from the old [dotfiles checkout](https://github.com/John-Lin/dotfiles) before you update that checkout. If Stow manages AeroSpace or Borders, follow [Migrate AeroSpace and Borders from Stow](#migrate-aerospace-and-borders-from-stow) before you apply.
+
+Review the diff for local changes you want to keep before you apply.
 
 	chezmoi diff
 	chezmoi apply
+
+## Migrate AeroSpace and Borders from Stow
+
+Back up any local files in `~/.config/aerospace` and `~/.config/borders`. From the old dotfiles checkout, remove the Stow links before you update that checkout. If Stow manages only one of the apps, name only that app in the command.
+
+	stow -D -t "$HOME" aerospace borders
+
+If you use a `localIgnore` allowlist, allow both directories and their configuration files. Review the diff and apply both directories.
+
+	chezmoi diff ~/.config/aerospace ~/.config/borders
+	chezmoi apply ~/.config/aerospace ~/.config/borders
 
 ## Load the Ghostty settings on Linux
 
