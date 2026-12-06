@@ -1,3 +1,7 @@
+[core]
+    editor = nvim
+[merge]
+    tool = vimdiff
 [color]
     ui = true
 [alias]
