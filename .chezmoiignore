@@ -2,6 +2,7 @@ README.md
 docs
 docs/**
 nvim-lazy-lock.json
+prek.toml
 
 {{ $isMac := eq .chezmoi.os "darwin" }}
 {{ if not $isMac }}
