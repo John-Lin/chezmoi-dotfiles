@@ -2,9 +2,9 @@
 
 ## Scope
 
-- Edit the source tree. Apply changes to the real home directory only when asked, and preview them with `chezmoi diff` first.
-- Put platform selection in `.chezmoiignore`. Keep app files plain when only their availability differs by platform. Use `localIgnore` for per-machine exclusions.
-- Keep repository-only files out of the destination. Keep the README focused on chezmoi and put repository-specific workflows in `docs/` without depending on another dotfiles checkout.
+- Edit the source tree. Apply changes to the real home directory only when asked, and preview them with `chezmoi diff` first, using the README's flags for the platform.
+- The README platform table defines which configurations each OS manages. Update the table and `.chezmoiignore` together. Keep app files non-templated (no `.tmpl`) when only their availability differs by platform. Use `localIgnore` for per-machine exclusions.
+- Add repository-only files to the top block of `.chezmoiignore`. Keep the README focused on chezmoi and keep `docs/` self-contained.
 
 ## Read when relevant
 
@@ -13,4 +13,13 @@
 
 ## Verify
 
-When target paths or ignore rules change, compare `chezmoi managed` before and after for `darwin` and `linux`. Use `--override-data`, a temporary destination, and an empty local config. Confirm only intended paths change. If an ignore rule checks an existing path, exercise that case in the temporary destination too. Run checks locally rather than adding CI.
+When target paths or ignore rules change, list the managed paths for both platforms before and after the change. Confirm only intended paths change.
+
+	tmp=$(mktemp -d) && : > "$tmp/empty.toml"
+	for os in darwin linux; do
+	  chezmoi managed -S . -D "$tmp/home" -c "$tmp/empty.toml" --override-data "{\"chezmoi\":{\"os\":\"$os\"}}" --include=files,symlinks
+	done
+
+If a rule checks an existing path or reads `localIgnore`, also create that case in `$tmp/home` or `$tmp/empty.toml`.
+
+Before you commit, run `prek run --all-files`. Keep checks in prek; this repository has no CI.
