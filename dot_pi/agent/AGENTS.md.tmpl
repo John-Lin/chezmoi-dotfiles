@@ -1,0 +1,9 @@
+{{- include "agents/AGENTS.base.md" -}}
+{{- $personal := joinPath .chezmoi.destDir ".pi/agent/AGENTS.personal.md" -}}
+{{- if lstat $personal -}}
+  {{- $entry := stat $personal -}}
+  {{- if or (not $entry) (ne $entry.type "file") -}}
+    {{- fail (printf "Expected a regular personal instructions file: %s" $personal) -}}
+  {{- end -}}
+  {{- printf "\n%s" (include $personal) -}}
+{{- end -}}

@@ -13,6 +13,7 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 | tmux | Default | Not managed |
 | Zsh | Default | Not managed |
 | [Neovim](docs/neovim.md) | Default | Default |
+| [Pi instructions](docs/pi.md) | Default | Default |
 
 Default files are managed unless you exclude them with `localIgnore`.
 

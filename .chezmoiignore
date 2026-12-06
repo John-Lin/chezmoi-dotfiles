@@ -1,5 +1,7 @@
 AGENTS.md
 README.md
+agents
+agents/**
 docs
 docs/**
 nvim-lazy-lock.json
