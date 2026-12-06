@@ -35,18 +35,13 @@ prek.toml
 {{ . }}/**
 {{ end }}
 
-# Drop local opt-ins that would re-include a skipped target or its contents.
+# Local exclusions can narrow the platform defaults. Check each rendered line.
 {{ range (get . "localIgnore" | default (list)) }}
-{{ $optIn := trimPrefix "!" . }}
-{{ $reincludesSkipped := false }}
-{{ if hasPrefix "!" . }}
-{{ range $skipped }}
-{{ if or (eq $optIn .) (hasPrefix (printf "%s/" .) $optIn) }}
-{{ $reincludesSkipped = true }}
+{{ range splitList "\n" . }}
+{{ $pattern := trim . }}
+{{ if hasPrefix "!" $pattern }}
+{{ fail (printf "localIgnore: opt-in %q is not supported; replace the entire allowlist (a '**' entry plus '!' entries) with exclusions" $pattern) }}
 {{ end }}
-{{ end }}
-{{ end }}
-{{ if not $reincludesSkipped }}
 {{ . }}
 {{ end }}
 {{ end }}
