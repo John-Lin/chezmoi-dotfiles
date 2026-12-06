@@ -88,21 +88,9 @@ export EDITOR="nvim"
 #   source <(fzf --zsh)
 # fi
 
-# zoxide init
+# Use z for fuzzy directory jumps without overriding cd.
 if command -v zoxide &> /dev/null; then
   eval "$(zoxide init zsh)"
-
-  # zoxide required
-  alias cd="zd"
-  zd() {
-    if [ $# -eq 0 ]; then
-      builtin cd ~ && return
-    elif [ -d "$1" ]; then
-      builtin cd "$1"
-    else
-      z "$@" && printf " \U000F17A9 " && pwd || echo "Error: Directory not found"
-    fi
-  }
 fi
 
 # File system, fzf and eza aliases
