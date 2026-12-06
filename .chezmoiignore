@@ -1,4 +1,6 @@
 README.md
+docs
+docs/**
 nvim-lazy-lock.json
 
 {{ $isMac := eq .chezmoi.os "darwin" }}
@@ -19,7 +21,7 @@ nvim-lazy-lock.json
 {{ else if eq .chezmoi.os "linux" }}
 .config/ghostty/config
 .config/ghostty/keybindings.conf
-# Keep the main config reachable when Stow links a parent directory.
+# Keep the main config reachable when a parent directory is a symlink.
 {{ $configDir := lstat (joinPath .chezmoi.destDir ".config") }}
 {{ if and $configDir (not $configDir.isDir) }}
 .config
