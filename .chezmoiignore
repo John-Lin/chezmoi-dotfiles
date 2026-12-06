@@ -36,10 +36,14 @@ prek.toml
 {{ end }}
 
 # Drop local opt-ins that would re-include a skipped target or its contents.
+# Reject wildcard opt-ins because they cannot be checked against skipped targets.
 {{ range (get . "localIgnore" | default (list)) }}
 {{ $optIn := trimPrefix "!" . }}
 {{ $reincludesSkipped := false }}
 {{ if hasPrefix "!" . }}
+{{ if regexMatch "[*?\\[{]" $optIn }}
+{{ fail (printf "localIgnore: replace the wildcard opt-in %q with exact paths" .) }}
+{{ end }}
 {{ range $skipped }}
 {{ if or (eq $optIn .) (hasPrefix (printf "%s/" .) $optIn) }}
 {{ $reincludesSkipped = true }}
