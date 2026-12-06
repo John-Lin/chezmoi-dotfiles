@@ -41,7 +41,7 @@ Set `localIgnore` in `~/.config/chezmoi/chezmoi.toml`. Do not commit this file. 
 	[data]
 	localIgnore = [".config/nvim", ".config/nvim/**"]
 
-To allow only specific files, start with `**`. Add a `!` pattern for each file and its parent directories. Use exact paths: chezmoi stops with an error on a `!` pattern with a wildcard, because it could re-include files that the platform table excludes.
+To allow only specific files, start with `**`. Add a `!` pattern for each file and its parent directories. Use one pattern per entry. This repository accepts exact opt-ins such as `!.config/nvim/init.lua`, without wildcards, backslashes, or redundant path separators.
 
 Run `chezmoi managed --include=files,symlinks` to check the file list. Ignoring a file stops updates without removing the file from your home directory.
 

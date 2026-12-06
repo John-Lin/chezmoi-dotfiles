@@ -35,14 +35,17 @@ prek.toml
 {{ . }}/**
 {{ end }}
 
-# Drop local opt-ins that would re-include a skipped target or its contents.
-# Reject wildcard opt-ins because they cannot be checked against skipped targets.
+# Validate one pattern per entry. Let chezmoi parse the original line.
 {{ range (get . "localIgnore" | default (list)) }}
-{{ $optIn := trimPrefix "!" . }}
+{{ if contains "\n" . }}
+{{ fail "localIgnore: each entry must be a single line" }}
+{{ end }}
+{{ $pattern := . | replaceAllRegex "(^|\\s+)#.*$" "" | trim }}
 {{ $reincludesSkipped := false }}
-{{ if hasPrefix "!" . }}
-{{ if regexMatch "[*?\\[{]" $optIn }}
-{{ fail (printf "localIgnore: replace the wildcard opt-in %q with exact paths" .) }}
+{{ if hasPrefix "!" $pattern }}
+{{ $optIn := trimPrefix "!" $pattern }}
+{{ if or (regexMatch "[*?\\[{]" $optIn) (contains "\\" $optIn) (ne $optIn (clean $optIn)) }}
+{{ fail (printf "localIgnore: replace opt-in %q with exact paths" $pattern) }}
 {{ end }}
 {{ range $skipped }}
 {{ if or (eq $optIn .) (hasPrefix (printf "%s/" .) $optIn) }}
