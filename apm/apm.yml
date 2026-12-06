@@ -1,6 +1,5 @@
 # User-scope manifest for shared agent skills. Keep internal repositories out.
-# Unpinned dependencies track their default branch; APM records resolved commits
-# in the local apm.lock.yaml.
+# Pin shared dependencies so machines resolve the same commits.
 name: agent-configs-skills
 version: 0.1.0
 description: Shared agent skills managed by agent-configs
@@ -20,12 +19,23 @@ dependencies:
     # Select the TDD skill without installing the rest of the plugin collection.
     - git: cursor/plugins
       path: pstack/skills/tdd
+      ref: ab87fbc2134ca71833bfb23e44ac4cb398960053
     - git: tobi/qmd
       ref: aa247d0ee2e5dc3b83e1270714c0f06ca94e2514 # v2.9.0
       skills:
         - qmd
-    - cursor/plugins/pstack/skills/technical-writing
-    - cursor/plugins/pstack/skills/unslop
-    - cursor/plugins/pstack/skills/typescript-best-practices
-    - cursor/plugins/pstack/skills/principle-type-system-discipline
-    - cursor/plugins/pstack/skills/principle-boundary-discipline
+    - git: cursor/plugins
+      path: pstack/skills/technical-writing
+      ref: ab87fbc2134ca71833bfb23e44ac4cb398960053
+    - git: cursor/plugins
+      path: pstack/skills/unslop
+      ref: ab87fbc2134ca71833bfb23e44ac4cb398960053
+    - git: cursor/plugins
+      path: pstack/skills/typescript-best-practices
+      ref: ab87fbc2134ca71833bfb23e44ac4cb398960053
+    - git: cursor/plugins
+      path: pstack/skills/principle-type-system-discipline
+      ref: ab87fbc2134ca71833bfb23e44ac4cb398960053
+    - git: cursor/plugins
+      path: pstack/skills/principle-boundary-discipline
+      ref: ab87fbc2134ca71833bfb23e44ac4cb398960053
