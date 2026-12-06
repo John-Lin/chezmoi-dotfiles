@@ -1,0 +1,12 @@
+{{- $shared := include "apm/apm.yml" -}}
+{{- $local := get . "apmLocalDependencies" -}}
+{{- if and (hasKey . "apmLocalDependencies") (not (kindIs "slice" $local)) -}}
+  {{- fail "apmLocalDependencies must be an array of APM dependencies" -}}
+{{- end -}}
+{{- if $local -}}
+  {{- $manifest := fromYaml $shared -}}
+  {{- $_ := set $manifest.dependencies "apm" (concat $manifest.dependencies.apm $local) -}}
+  {{- toYaml $manifest -}}
+{{- else -}}
+  {{- $shared -}}
+{{- end -}}

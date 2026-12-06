@@ -1,0 +1,31 @@
+# User-scope manifest for shared agent skills. Keep internal repositories out.
+# Unpinned dependencies track their default branch; APM records resolved commits
+# in the local apm.lock.yaml.
+name: agent-configs-skills
+version: 0.1.0
+description: Shared agent skills managed by agent-configs
+
+# Deploy only to the shared skill directory instead of inferring agent targets.
+targets:
+  - agent-skills
+
+dependencies:
+  apm:
+    - git: mattpocock/skills
+      ref: d1478fcb140db0b93c0c8df17bcfd311844749d0 # v1.3.2
+      skills:
+        - skills/productivity/grilling
+        - skills/productivity/handoff
+        - skills/productivity/writing-for-agents
+    # Select the TDD skill without installing the rest of the plugin collection.
+    - git: cursor/plugins
+      path: pstack/skills/tdd
+    - git: tobi/qmd
+      ref: aa247d0ee2e5dc3b83e1270714c0f06ca94e2514 # v2.9.0
+      skills:
+        - qmd
+    - cursor/plugins/pstack/skills/technical-writing
+    - cursor/plugins/pstack/skills/unslop
+    - cursor/plugins/pstack/skills/typescript-best-practices
+    - cursor/plugins/pstack/skills/principle-type-system-discipline
+    - cursor/plugins/pstack/skills/principle-boundary-discipline
