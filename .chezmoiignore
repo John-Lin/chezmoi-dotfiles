@@ -1,21 +1,12 @@
 README.md
 nvim-lazy-lock.json
 
-# Opt in to Neovim on machines where chezmoi owns the config.
-.config/nvim
-.config/nvim/**
-
-# Opt in to Zsh on macOS.
+{{ $isMac := eq .chezmoi.os "darwin" }}
+{{ if not $isMac }}
 .zshrc
 .p10k.zsh
-
-{{ $skipTmux := or (ne .chezmoi.os "darwin") (lstat (joinPath .chezmoi.destDir ".tmux.conf")) }}
-{{ if $skipTmux }}
 .config/tmux
 .config/tmux/**
-{{ end }}
-
-{{ if ne .chezmoi.os "darwin" }}
 .config/aerospace
 .config/aerospace/**
 .config/borders
@@ -23,7 +14,7 @@ nvim-lazy-lock.json
 {{ end }}
 
 {{ $skipGhostty := false }}
-{{ if eq .chezmoi.os "darwin" }}
+{{ if $isMac }}
 .config/ghostty/custom.conf
 {{ else if eq .chezmoi.os "linux" }}
 .config/ghostty/config
@@ -45,11 +36,9 @@ nvim-lazy-lock.json
 .config/ghostty/**
 {{ end }}
 
-# Keep exact local opt-ins subject to the platform and config checks.
+# Keep exact local Zsh and tmux opt-ins limited to macOS.
 {{ range (get . "localIgnore" | default (list)) }}
-{{ $blockedTmux := and $skipTmux (has . (list "!.config/tmux" "!.config/tmux/tmux.conf")) }}
-{{ $blockedZsh := and (ne $.chezmoi.os "darwin") (has . (list "!.zshrc" "!.p10k.zsh")) }}
-{{ if not (or $blockedTmux $blockedZsh) }}
+{{ if not (and (not $isMac) (has . (list "!.zshrc" "!.p10k.zsh" "!.config/tmux" "!.config/tmux/tmux.conf"))) }}
 {{ . }}
 {{ end }}
 {{ end }}
