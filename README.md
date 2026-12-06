@@ -13,6 +13,7 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 | tmux | Default | Not managed |
 | Zsh | Default | Not managed |
 | [Neovim](docs/neovim.md) | Default | Default |
+| [Pi instructions](docs/pi.md) | Default | Default |
 
 Default files are managed unless you exclude them with `localIgnore`.
 
@@ -23,6 +24,7 @@ Install chezmoi and clone the source repository.
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
 If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine) before you apply.
+If you have local Pi instructions, [restore them](docs/pi.md#migrate-personal-instructions) before applying.
 
 On macOS, review the diff before you apply.
 
