@@ -4,6 +4,9 @@ return {
     branch = 'main',
     lazy = false,
     build = ':TSUpdate',
+    init = function()
+      vim.filetype.add({ extension = { gotmpl = 'gotmpl' } })
+    end,
     config = function()
       local enabled = {
         'c',
@@ -18,6 +21,7 @@ return {
         'go',
         'gomod',
         'gosum',
+        'gotmpl',
         'terraform',
         'json',
         'vrl',
