@@ -1,35 +1,47 @@
 # Dotfiles
 
-This repository manages Tig, Ghostty, AeroSpace, Borders, tmux, Zsh, and Neovim settings with [chezmoi](https://www.chezmoi.io/).
+This repository manages configuration files with [chezmoi](https://www.chezmoi.io/). Install the apps separately.
+
+## Platform support
+
+| Configuration | macOS | Linux |
+| --- | --- | --- |
+| Tig | Default | Default |
+| Ghostty | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
+| AeroSpace | Default | Not managed |
+| Borders | Default | Not managed |
+| tmux | Default | Not managed |
+| Zsh | Default | Not managed |
+| Neovim | Default | Default |
+
+Default files are managed unless you exclude them with `localIgnore`.
 
 ## Set up a machine
 
-Install chezmoi and the apps you use. Clone the source repository.
+Install chezmoi and clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
-On macOS, review the diff before you apply. If you use the tmux settings, install tmux 3.5 or newer. Chezmoi skips tmux if `~/.tmux.conf` exists because tmux reads that file first.
+On macOS, use tmux 3.5 or newer. The Zsh files expect Homebrew under `/opt/homebrew`. Keep `~/.zshenv` and `~/.zshrc.local` outside this repository.
+
+If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine) before you apply. Review the diff before applying.
 
 	chezmoi diff
 	chezmoi apply
 
-On Linux, create any missing parent directories before you apply. Use `--exclude=dirs` to keep existing directory permissions. For Ghostty, see the [Linux Ghostty setup notes](https://github.com/John-Lin/dotfiles/blob/master/docs/shell.md#ghostty).
+On Linux, chezmoi skips `~/.config` if it is a symlink. Otherwise, create any missing parent directories before you apply. Use `--exclude=dirs` to keep existing directory permissions. For Ghostty, see the [Linux Ghostty setup notes](https://github.com/John-Lin/dotfiles/blob/master/docs/shell.md#ghostty).
 
 	chezmoi diff --exclude=dirs
 	chezmoi apply --exclude=dirs
 
 ## Choose what to sync on each machine
 
-Set `localIgnore` in `~/.config/chezmoi/chezmoi.toml`. Do not commit this file. Each pattern matches a path relative to your home directory. For example, skip Ghostty on a machine:
+Set `localIgnore` in `~/.config/chezmoi/chezmoi.toml`. Do not commit this file. Each pattern matches a path relative to your home directory. If Omarchy or another tool manages `~/.config/nvim`, exclude Neovim:
 
 	[data]
-	localIgnore = [".config/ghostty", ".config/ghostty/**"]
+	localIgnore = [".config/nvim", ".config/nvim/**"]
 
 To allow only specific files, start with `**`. Add a `!` pattern for each file and its parent directories. Use exact paths because `!` can override the shared rules.
-
-On macOS, add `!.zshrc` and `!.p10k.zsh` to `localIgnore` to sync the Zsh files. The files expect Homebrew under `/opt/homebrew`. Keep `~/.zshenv` and `~/.zshrc.local` outside this repository.
-
-To sync Neovim, add `!.config`, `!.config/nvim`, and `!.config/nvim/**` to `localIgnore`. Leave Neovim ignored if another tool manages `~/.config/nvim`.
 
 Run `chezmoi managed --include=files,symlinks` to check the file list. Ignoring a file stops updates without removing the file from your home directory.
 
