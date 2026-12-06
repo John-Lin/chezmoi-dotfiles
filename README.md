@@ -8,40 +8,15 @@ Install chezmoi and the apps you use. Clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
-On Linux, follow [Load the Ghostty settings on Linux](#load-the-ghostty-settings-on-linux) instead of the macOS steps below. On macOS, chezmoi also manages `~/.config/aerospace/aerospace.toml` and `~/.config/borders/bordersrc`.
-
-If Stow manages the macOS Ghostty files, run `stow -D -t "$HOME" ghostty` from the old [dotfiles checkout](https://github.com/John-Lin/dotfiles) before you update that checkout. If Stow manages AeroSpace or Borders, follow [Migrate AeroSpace and Borders from Stow](#migrate-aerospace-and-borders-from-stow) before you apply.
-
-Review the diff for local changes you want to keep before you apply.
+On macOS, review the diff before you apply.
 
 	chezmoi diff
 	chezmoi apply
 
-## Migrate AeroSpace and Borders from Stow
-
-Back up any local files in `~/.config/aerospace` and `~/.config/borders`. From the old dotfiles checkout, remove the Stow links before you update that checkout. If Stow manages only one of the apps, name only that app in the command.
-
-	stow -D -t "$HOME" aerospace borders
-
-If you use a `localIgnore` allowlist, allow both directories and their configuration files. Review the diff and apply both directories.
-
-	chezmoi diff ~/.config/aerospace ~/.config/borders
-	chezmoi apply ~/.config/aerospace ~/.config/borders
-
-## Load the Ghostty settings on Linux
-
-Chezmoi installs only `custom.conf` for Ghostty on Linux. Keep your main `~/.config/ghostty/config`. If it does not already load `custom.conf`, add this line at the end of the main config:
-
-	config-file = ?"~/.config/ghostty/custom.conf"
-
-If `~/.config` or `~/.config/ghostty` is a symlink, chezmoi skips Ghostty. Check where the link points. If Stow linked the directory to the old Ghostty package, save the main config and any local Ghostty files outside that link. Run `stow -D -t "$HOME" ghostty-linux` from the old dotfiles checkout before updating it. Restore the saved files under a real `~/.config/ghostty` directory before applying.
-
-With `~/.config/ghostty` in place, preview and apply the files. Use `--exclude=dirs` to keep existing directory permissions. If Stow linked only `custom.conf`, the diff should show a symlink replaced by a regular file.
+On Linux, create any missing parent directories before you apply. Use `--exclude=dirs` to keep existing directory permissions. For Ghostty, see the [Linux Ghostty setup notes](https://github.com/John-Lin/dotfiles/blob/master/docs/shell.md#ghostty).
 
 	chezmoi diff --exclude=dirs
 	chezmoi apply --exclude=dirs
-
-Reload Ghostty to load the settings.
 
 ## Choose what to sync on each machine
 
@@ -63,6 +38,12 @@ On macOS, pull and apply updates:
 On Linux, leave directory permissions alone:
 
 	chezmoi update --exclude=dirs
+
+To update one setting, pull without applying. Then pass the target path to `chezmoi apply`.
+
+	chezmoi update --apply=false
+	chezmoi diff ~/.tigrc
+	chezmoi apply ~/.tigrc
 
 ## Edit the Tig configuration
 
