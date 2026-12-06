@@ -27,7 +27,7 @@ Set `localIgnore` in `~/.config/chezmoi/chezmoi.toml`. Do not commit this file. 
 
 To allow only specific files, start with `**`. Add a `!` pattern for each file and its parent directories. Use exact paths because `!` can override the shared rules.
 
-The Zsh files require an Apple Silicon Mac with Homebrew under `/opt/homebrew`. To sync them, add `!.zshrc` and `!.p10k.zsh` to `localIgnore`. Keep `~/.zshenv` and `~/.zshrc.local` outside this repository.
+On macOS, add `!.zshrc` and `!.p10k.zsh` to `localIgnore` to sync the Zsh files. The files expect Homebrew under `/opt/homebrew`. Keep `~/.zshenv` and `~/.zshrc.local` outside this repository.
 
 Run `chezmoi managed --include=files` to check the file list. Ignoring a file stops updates without removing the file from your home directory.
 

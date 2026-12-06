@@ -1,9 +1,8 @@
 README.md
 
-# Opt in to Zsh only on Macs with the Apple Silicon Homebrew paths.
+# Opt in to Zsh on macOS.
 .zshrc
 .p10k.zsh
-{{ $skipZsh := or (ne .chezmoi.os "darwin") (ne .chezmoi.arch "arm64") }}
 
 {{ $skipTmux := or (ne .chezmoi.os "darwin") (lstat (joinPath .chezmoi.destDir ".tmux.conf")) }}
 {{ if $skipTmux }}
@@ -44,7 +43,7 @@ README.md
 # Keep exact local opt-ins subject to the platform and config checks.
 {{ range (get . "localIgnore" | default (list)) }}
 {{ $blockedTmux := and $skipTmux (has . (list "!.config/tmux" "!.config/tmux/tmux.conf")) }}
-{{ $blockedZsh := and $skipZsh (has . (list "!.zshrc" "!.p10k.zsh")) }}
+{{ $blockedZsh := and (ne $.chezmoi.os "darwin") (has . (list "!.zshrc" "!.p10k.zsh")) }}
 {{ if not (or $blockedTmux $blockedZsh) }}
 {{ . }}
 {{ end }}
