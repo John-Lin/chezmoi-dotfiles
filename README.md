@@ -1,6 +1,6 @@
 # Dotfiles
 
-This repository manages Tig, Ghostty, AeroSpace, Borders, and tmux settings with [chezmoi](https://www.chezmoi.io/).
+This repository manages Tig, Ghostty, AeroSpace, Borders, tmux, and Zsh settings with [chezmoi](https://www.chezmoi.io/).
 
 ## Set up a machine
 
@@ -26,6 +26,8 @@ Set `localIgnore` in `~/.config/chezmoi/chezmoi.toml`. Do not commit this file. 
 	localIgnore = [".config/ghostty", ".config/ghostty/**"]
 
 To allow only specific files, start with `**`. Add a `!` pattern for each file and its parent directories. Use exact paths because `!` can override the shared rules.
+
+The Zsh files require an Apple Silicon Mac with Homebrew under `/opt/homebrew`. To sync them, add `!.zshrc` and `!.p10k.zsh` to `localIgnore`. Keep `~/.zshenv` and `~/.zshrc.local` outside this repository.
 
 Run `chezmoi managed --include=files` to check the file list. Ignoring a file stops updates without removing the file from your home directory.
 
