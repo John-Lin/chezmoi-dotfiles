@@ -10,8 +10,8 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 | [Ghostty](docs/ghostty.md) | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
 | AeroSpace | Default | Not managed |
 | Borders | Default | Not managed |
-| [tmux](docs/tmux.md) | Default | Not managed |
-| [Zsh](docs/zsh.md) | Default | Not managed |
+| tmux | Default | Not managed |
+| Zsh | Default | Not managed |
 | [Neovim](docs/neovim.md) | Default | Default |
 
 Default files are managed unless you exclude them with `localIgnore`.
