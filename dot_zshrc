@@ -47,12 +47,6 @@ path+=("$HOME/bin")
 # kubecolor
 alias kubectl="kubecolor"
 
-# kubectl prompt
-autoload -U colors; colors
-source /opt/homebrew/etc/zsh-kubectl-prompt/kubectl.zsh
-# default kubectl prompt
-RPROMPT='%{$fg[blue]%}($ZSH_KUBECTL_PROMPT)%{$reset_color%}'
-
 # enable git completion
 autoload -Uz compinit && compinit
 
