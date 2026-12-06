@@ -7,12 +7,12 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 | Configuration | macOS | Linux |
 | --- | --- | --- |
 | Tig | Default | Default |
-| Ghostty | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
+| [Ghostty](docs/ghostty.md) | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
 | AeroSpace | Default | Not managed |
 | Borders | Default | Not managed |
-| tmux | Default | Not managed |
-| Zsh | Default | Not managed |
-| Neovim | Default | Default |
+| [tmux](docs/tmux.md) | Default | Not managed |
+| [Zsh](docs/zsh.md) | Default | Not managed |
+| [Neovim](docs/neovim.md) | Default | Default |
 
 Default files are managed unless you exclude them with `localIgnore`.
 
@@ -22,14 +22,14 @@ Install chezmoi and clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
-On macOS, use tmux 3.5 or newer. The Zsh files expect Homebrew under `/opt/homebrew`. Keep `~/.zshenv` and `~/.zshrc.local` outside this repository.
+If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine) before you apply.
 
-If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine) before you apply. Review the diff before applying.
+On macOS, review the diff before you apply.
 
 	chezmoi diff
 	chezmoi apply
 
-On Linux, chezmoi skips `~/.config` if it is a symlink. Otherwise, create any missing parent directories before you apply. Use `--exclude=dirs` to keep existing directory permissions. For Ghostty, see the [Linux Ghostty setup notes](https://github.com/John-Lin/dotfiles/blob/master/docs/shell.md#ghostty).
+On Linux, chezmoi skips `~/.config` if it is a symlink. Otherwise, create any missing parent directories before you apply. Use `--exclude=dirs` to keep existing directory permissions.
 
 	chezmoi diff --exclude=dirs
 	chezmoi apply --exclude=dirs
@@ -60,12 +60,6 @@ To update one setting, pull without applying. Then pass the target path to `chez
 	chezmoi update --apply=false
 	chezmoi diff ~/.tigrc
 	chezmoi apply ~/.tigrc
-
-## Update Neovim plugins
-
-Run `:Lazy update` on one machine. Lazy writes through the symlink to `nvim-lazy-lock.json` in the chezmoi source directory. Review and commit that file after checking the plugins.
-
-On other machines, pull the new lockfile with `chezmoi update --apply=false`, then run `:Lazy restore` to use its plugin versions.
 
 ## Edit a managed file
 
