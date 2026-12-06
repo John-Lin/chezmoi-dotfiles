@@ -1,6 +1,6 @@
 # Manage shared agent skills
 
-Chezmoi manages [APM's user manifest](../private_dot_apm/private_apm.yml) at `~/.apm/apm.yml`. Install [APM](https://github.com/microsoft/apm) separately. APM owns the local lockfile, package cache, and installed skills; chezmoi does not manage them.
+Chezmoi manages [APM's user manifest](../private_dot_apm/apm.yml) at `~/.apm/apm.yml`. Install [APM](https://github.com/microsoft/apm) separately. APM owns the local lockfile, package cache, and installed skills; chezmoi does not manage them.
 
 To change the shared skills, edit the manifest in the source repository, review and apply it, then run APM:
 
