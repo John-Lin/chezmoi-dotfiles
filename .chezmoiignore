@@ -1,5 +1,4 @@
 README.md
-test_tmux_config.sh
 
 {{ $skipTmux := or (ne .chezmoi.os "darwin") (lstat (joinPath .chezmoi.destDir ".tmux.conf")) }}
 {{ if $skipTmux }}
