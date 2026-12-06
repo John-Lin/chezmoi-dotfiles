@@ -1,0 +1,29 @@
+[core]
+    editor = nvim
+[merge]
+    tool = vimdiff
+[color]
+    ui = true
+[alias]
+    co = checkout
+    ci = commit
+    st = status
+    br = branch
+    undo = reset --soft HEAD^
+    cancel = reset --hard HEAD
+    onmore = commit -a --amend --no-edit
+[color "branch"]
+    current = yellow reverse
+    local = yellow
+    remote = green
+[color "diff"]
+    meta = yellow bold
+    frag = magenta bold
+    old = red bold
+    new = green bold
+[color "status"]
+    added = yellow
+    changed = green
+    untracked = cyan
+[include]
+    path = .gitconfig.local

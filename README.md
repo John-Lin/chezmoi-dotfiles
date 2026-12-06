@@ -6,6 +6,7 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 
 | Configuration | macOS | Linux |
 | --- | --- | --- |
+| [Git](docs/git.md) | Default | Default |
 | Tig | Default | Default |
 | [Ghostty](docs/ghostty.md) | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
 | AeroSpace | Default | Not managed |
@@ -23,8 +24,6 @@ Default files are managed unless you exclude them with `localIgnore`.
 Install chezmoi and clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
-
-If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine) before you apply.
 
 On macOS, review the diff before you apply.
 
