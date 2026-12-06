@@ -8,11 +8,8 @@ hooks = [
 ]
 
 [[repos]]
-repo = "local"
-
-[[repos.hooks]]
-id = "stylua"
-name = "Check Lua formatting"
-language = "system"
-entry = "stylua --check --config-path dot_config/nvim/dot_stylua.toml"
-types = ["lua"]
+repo = "https://github.com/JohnnyMorganz/StyLua"
+rev = "v2.6.0"
+hooks = [
+  { id = "stylua-github", args = ["--check", "--config-path", "dot_config/nvim/dot_stylua.toml"] },
+]
