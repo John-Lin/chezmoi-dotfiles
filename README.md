@@ -25,8 +25,6 @@ Install chezmoi and clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
-Before you apply, [set up Git's machine-specific settings](docs/git.md). If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine).
-
 On macOS, review the diff before you apply.
 
 	chezmoi diff
