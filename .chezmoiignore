@@ -1,5 +1,12 @@
 README.md
 
+{{ if ne .chezmoi.os "darwin" }}
+.config/aerospace
+.config/aerospace/**
+.config/borders
+.config/borders/**
+{{ end }}
+
 {{ $skipGhostty := false }}
 {{ if eq .chezmoi.os "darwin" }}
 .config/ghostty/custom.conf
