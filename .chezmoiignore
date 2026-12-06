@@ -9,6 +9,9 @@ docs/**
 nvim-lazy-lock.json
 prek.toml
 
+# Git reads machine-specific settings directly; never import them.
+.gitconfig.local
+
 # Targets are shared across macOS and Linux unless excluded here.
 # Collect the exceptions from the README platform table.
 {{ $isMac := eq .chezmoi.os "darwin" }}

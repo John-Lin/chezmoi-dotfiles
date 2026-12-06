@@ -6,6 +6,7 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 
 | Configuration | macOS | Linux |
 | --- | --- | --- |
+| [Git](#set-up-git-on-each-machine) | Default | Default |
 | Tig | Default | Default |
 | [Ghostty](docs/ghostty.md) | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
 | AeroSpace | Default | Not managed |
@@ -24,7 +25,7 @@ Install chezmoi and clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
-If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine) before you apply.
+Before you apply, [set up Git's machine-specific settings](#set-up-git-on-each-machine). If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine).
 
 On macOS, review the diff before you apply.
 
@@ -35,6 +36,15 @@ On Linux, chezmoi skips `~/.config` if it is a symlink. Otherwise, create any mi
 
 	chezmoi diff --exclude=dirs
 	chezmoi apply --exclude=dirs
+
+## Set up Git on each machine
+
+Chezmoi manages `~/.gitconfig` for shared colors and aliases. Git reads the unmanaged `~/.gitconfig.local` last, so it can override shared settings such as `color.ui`. Keep your identity, signing settings, editor, machine-specific paths, and Git LFS setup in the local file.
+
+Before the first apply on an existing machine, back up `~/.gitconfig`. Move machine-specific settings and any values that should override the shared file to `~/.gitconfig.local`. On a new machine, set your commit identity directly in the local file:
+
+	git config --file ~/.gitconfig.local user.name "Your Name"
+	git config --file ~/.gitconfig.local user.email "you@example.com"
 
 ## Choose what to sync on each machine
 
