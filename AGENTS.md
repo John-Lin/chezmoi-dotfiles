@@ -13,13 +13,6 @@
 
 ## Verify
 
-When target paths or ignore rules change, list the managed paths for both platforms before and after the change. Confirm only intended paths change.
-
-	tmp=$(mktemp -d) && : > "$tmp/empty.toml"
-	for os in darwin linux; do
-	  chezmoi managed -S . -D "$tmp/home" -c "$tmp/empty.toml" --override-data "{\"chezmoi\":{\"os\":\"$os\"}}" --include=files,symlinks
-	done
-
-If a rule checks an existing path or reads `localIgnore`, also create that case in `$tmp/home` or `$tmp/empty.toml`.
+When target paths or ignore rules change, compare `chezmoi managed` before and after for `darwin` and `linux`. Use `--override-data`, a temporary destination, and an empty local config. Confirm only intended paths change. If an ignore rule checks an existing path or reads `localIgnore`, exercise that case in the temporary destination or config too.
 
 Before you commit, run `prek run --all-files`. Keep checks in prek; this repository has no CI.
