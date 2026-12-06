@@ -41,7 +41,7 @@ Set `localIgnore` in `~/.config/chezmoi/chezmoi.toml`. Do not commit this file. 
 	[data]
 	localIgnore = [".config/nvim", ".config/nvim/**"]
 
-To allow only specific files, start with `**`. Add a `!` pattern for each file and its parent directories. Use exact paths because `!` can override the shared rules.
+`localIgnore` only excludes paths. A pattern starting with `!` stops chezmoi with an error. If you had an allowlist (`**` followed by `!` patterns), replace it with exclusions for the paths you want to skip.
 
 Run `chezmoi managed --include=files,symlinks` to check the file list. Ignoring a file stops updates without removing the file from your home directory.
 
