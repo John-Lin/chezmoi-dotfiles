@@ -1,4 +1,9 @@
 README.md
+nvim-lazy-lock.json
+
+# Opt in to Neovim on machines where chezmoi owns the config.
+.config/nvim
+.config/nvim/**
 
 # Opt in to Zsh on macOS.
 .zshrc
