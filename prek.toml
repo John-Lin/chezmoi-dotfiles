@@ -6,3 +6,13 @@ hooks = [
   { id = "check-merge-conflict", args = ["--assume-in-merge"] },
   { id = "detect-private-key" },
 ]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "stylua"
+name = "Check Lua formatting"
+language = "system"
+entry = "stylua --check --config-path dot_config/nvim/dot_stylua.toml"
+types = ["lua"]
