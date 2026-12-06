@@ -5,44 +5,48 @@ docs/**
 nvim-lazy-lock.json
 prek.toml
 
+# Collect the targets the README platform table leaves unmanaged on this OS.
 {{ $isMac := eq .chezmoi.os "darwin" }}
+{{ $skipped := list }}
 {{ if not $isMac }}
-.zshrc
-.p10k.zsh
-.config/tmux
-.config/tmux/**
-.config/aerospace
-.config/aerospace/**
-.config/borders
-.config/borders/**
+{{ $skipped = list ".zshrc" ".p10k.zsh" ".config/tmux" ".config/aerospace" ".config/borders" }}
 {{ end }}
 
-{{ $skipGhostty := false }}
 {{ if $isMac }}
-.config/ghostty/custom.conf
+{{ $skipped = append $skipped ".config/ghostty/custom.conf" }}
 {{ else if eq .chezmoi.os "linux" }}
-.config/ghostty/config
-.config/ghostty/keybindings.conf
+{{ $skipped = concat $skipped (list ".config/ghostty/config" ".config/ghostty/keybindings.conf") }}
 # Keep the main config reachable when a parent directory is a symlink.
 {{ $configDir := lstat (joinPath .chezmoi.destDir ".config") }}
 {{ if and $configDir (not $configDir.isDir) }}
-.config
-{{ $skipGhostty = true }}
+{{ $skipped = append $skipped ".config" }}
 {{ else }}
 {{ $ghosttyDir := lstat (joinPath .chezmoi.destDir ".config/ghostty") }}
-{{ $skipGhostty = and $ghosttyDir (not $ghosttyDir.isDir) }}
+{{ if and $ghosttyDir (not $ghosttyDir.isDir) }}
+{{ $skipped = append $skipped ".config/ghostty" }}
+{{ end }}
 {{ end }}
 {{ else }}
-{{ $skipGhostty = true }}
-{{ end }}
-{{ if $skipGhostty }}
-.config/ghostty
-.config/ghostty/**
+{{ $skipped = append $skipped ".config/ghostty" }}
 {{ end }}
 
-# Keep exact local Zsh and tmux opt-ins limited to macOS.
+{{ range $skipped }}
+{{ . }}
+{{ . }}/**
+{{ end }}
+
+# Drop local opt-ins that would re-include a skipped target or its contents.
 {{ range (get . "localIgnore" | default (list)) }}
-{{ if not (and (not $isMac) (has . (list "!.zshrc" "!.p10k.zsh" "!.config/tmux" "!.config/tmux/tmux.conf"))) }}
+{{ $optIn := trimPrefix "!" . }}
+{{ $reincludesSkipped := false }}
+{{ if hasPrefix "!" . }}
+{{ range $skipped }}
+{{ if or (eq $optIn .) (hasPrefix (printf "%s/" .) $optIn) }}
+{{ $reincludesSkipped = true }}
+{{ end }}
+{{ end }}
+{{ end }}
+{{ if not $reincludesSkipped }}
 {{ . }}
 {{ end }}
 {{ end }}
