@@ -6,7 +6,7 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 
 | Configuration | macOS | Linux |
 | --- | --- | --- |
-| [Git](#set-up-git-on-each-machine) | Default | Default |
+| [Git](docs/git.md) | Default | Default |
 | Tig | Default | Default |
 | [Ghostty](docs/ghostty.md) | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
 | AeroSpace | Default | Not managed |
@@ -25,7 +25,7 @@ Install chezmoi and clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
-Before you apply, [set up Git's machine-specific settings](#set-up-git-on-each-machine). If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine).
+Before you apply, [set up Git's machine-specific settings](docs/git.md). If another tool manages Neovim, [exclude its configuration](#choose-what-to-sync-on-each-machine).
 
 On macOS, review the diff before you apply.
 
@@ -36,12 +36,6 @@ On Linux, chezmoi skips `~/.config` if it is a symlink. Otherwise, create any mi
 
 	chezmoi diff --exclude=dirs
 	chezmoi apply --exclude=dirs
-
-## Set up Git on each machine
-
-Chezmoi manages `~/.gitconfig`. Git loads the unmanaged `~/.gitconfig.local` afterward for machine-specific settings and overrides.
-
-Set `user.name` and `user.email` in `~/.gitconfig.local` on each machine. Before the first apply on an existing machine, back up `~/.gitconfig` and move any settings you want to keep local to `~/.gitconfig.local`.
 
 ## Choose what to sync on each machine
 
