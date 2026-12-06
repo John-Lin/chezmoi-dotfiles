@@ -39,12 +39,9 @@ On Linux, chezmoi skips `~/.config` if it is a symlink. Otherwise, create any mi
 
 ## Set up Git on each machine
 
-Chezmoi manages `~/.gitconfig` for shared colors, aliases, and tool defaults (`nvim` and `vimdiff`). Git reads the unmanaged `~/.gitconfig.local` last. If a tool is unavailable on a machine, override `core.editor` or `merge.tool` there. Keep your identity, signing settings, machine-specific paths, and Git LFS setup in the local file.
+Chezmoi manages `~/.gitconfig`. Git loads the unmanaged `~/.gitconfig.local` afterward for machine-specific settings and overrides.
 
-Before the first apply on an existing machine, back up `~/.gitconfig`. Move machine-specific settings and any values that should override the shared file to `~/.gitconfig.local`. On a new machine, set your commit identity directly in the local file:
-
-	git config --file ~/.gitconfig.local user.name "Your Name"
-	git config --file ~/.gitconfig.local user.email "you@example.com"
+Set `user.name` and `user.email` in `~/.gitconfig.local` on each machine. Before the first apply on an existing machine, back up `~/.gitconfig` and move any settings you want to keep local to `~/.gitconfig.local`.
 
 ## Choose what to sync on each machine
 
