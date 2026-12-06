@@ -1,6 +1,28 @@
 README.md
 
-{{ if ne .chezmoi.os "darwin" }}
+{{ $skipGhostty := false }}
+{{ if eq .chezmoi.os "darwin" }}
+.config/ghostty/custom.conf
+{{ else if eq .chezmoi.os "linux" }}
+.config/ghostty/config
+.config/ghostty/keybindings.conf
+# Keep the main config reachable when Stow links a parent directory.
+{{ $configDir := lstat (joinPath .chezmoi.destDir ".config") }}
+{{ if and $configDir (not $configDir.isDir) }}
+.config
+{{ $skipGhostty = true }}
+{{ else }}
+{{ $ghosttyDir := lstat (joinPath .chezmoi.destDir ".config/ghostty") }}
+{{ $skipGhostty = and $ghosttyDir (not $ghosttyDir.isDir) }}
+{{ end }}
+{{ else }}
+{{ $skipGhostty = true }}
+{{ end }}
+{{ if $skipGhostty }}
 .config/ghostty
 .config/ghostty/**
+{{ end }}
+
+{{ range (get . "localIgnore" | default (list)) }}
+{{ . }}
 {{ end }}
