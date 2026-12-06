@@ -1,6 +1,6 @@
 # Dotfiles
 
-This repository manages Tig, Ghostty, AeroSpace, Borders, tmux, and Zsh settings with [chezmoi](https://www.chezmoi.io/).
+This repository manages Tig, Ghostty, AeroSpace, Borders, tmux, Zsh, and Neovim settings with [chezmoi](https://www.chezmoi.io/).
 
 ## Set up a machine
 
@@ -29,7 +29,9 @@ To allow only specific files, start with `**`. Add a `!` pattern for each file a
 
 On macOS, add `!.zshrc` and `!.p10k.zsh` to `localIgnore` to sync the Zsh files. The files expect Homebrew under `/opt/homebrew`. Keep `~/.zshenv` and `~/.zshrc.local` outside this repository.
 
-Run `chezmoi managed --include=files` to check the file list. Ignoring a file stops updates without removing the file from your home directory.
+To sync Neovim, add `!.config`, `!.config/nvim`, and `!.config/nvim/**` to `localIgnore`. Leave Neovim ignored if another tool manages `~/.config/nvim`.
+
+Run `chezmoi managed --include=files,symlinks` to check the file list. Ignoring a file stops updates without removing the file from your home directory.
 
 ## Sync changes
 
@@ -46,6 +48,12 @@ To update one setting, pull without applying. Then pass the target path to `chez
 	chezmoi update --apply=false
 	chezmoi diff ~/.tigrc
 	chezmoi apply ~/.tigrc
+
+## Update Neovim plugins
+
+Run `:Lazy update` on one machine. Lazy writes through the symlink to `nvim-lazy-lock.json` in the chezmoi source directory. Review and commit that file after checking the plugins.
+
+On other machines, pull the new lockfile with `chezmoi update --apply=false`, then run `:Lazy restore` to use its plugin versions.
 
 ## Edit the Tig configuration
 
