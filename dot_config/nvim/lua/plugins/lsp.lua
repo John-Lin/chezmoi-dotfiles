@@ -13,6 +13,18 @@ return {
     build = ':MasonUpdate', -- :MasonUpdate updates registry contents
     config = function()
       require('mason').setup()
+      -- Mason runs `go install` for public tools only, so ignore the Go env file
+      -- (which sets GOPRIVATE). With GOPRIVATE/GONOPROXY set, Go first resolves
+      -- `golang.org/x/tools/gopls@vX` in its "noproxy" pass; a cached
+      -- golang.org/x/tools@vX then wins and the install fails with
+      -- "module golang.org/x/tools@vX found, but does not contain package
+      -- golang.org/x/tools/gopls" (see golang/go#40672).
+      local mason_spawn = require('mason-core.spawn')
+      local spawn_go = mason_spawn.go
+      mason_spawn.go = function(args)
+        args.env = vim.tbl_extend('force', args.env or {}, { GOENV = 'off' })
+        return spawn_go(args)
+      end
       require('mason-lspconfig').setup({
         ensure_installed = {
           'helm_ls',
