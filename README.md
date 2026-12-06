@@ -1,6 +1,6 @@
 # Dotfiles
 
-This repository manages Tig, Ghostty, AeroSpace, and Borders settings with [chezmoi](https://www.chezmoi.io/).
+This repository manages Tig, Ghostty, AeroSpace, Borders, and tmux settings with [chezmoi](https://www.chezmoi.io/).
 
 ## Set up a machine
 
@@ -8,7 +8,7 @@ Install chezmoi and the apps you use. Clone the source repository.
 
 	chezmoi init https://github.com/John-Lin/chezmoi-dotfiles.git
 
-On macOS, review the diff before you apply.
+On macOS, review the diff before you apply. If you use the tmux settings, install tmux 3.5 or newer. Chezmoi skips tmux if `~/.tmux.conf` exists because tmux reads that file first.
 
 	chezmoi diff
 	chezmoi apply

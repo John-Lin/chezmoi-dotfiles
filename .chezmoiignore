@@ -1,4 +1,11 @@
 README.md
+test_tmux_config.sh
+
+{{ $skipTmux := or (ne .chezmoi.os "darwin") (lstat (joinPath .chezmoi.destDir ".tmux.conf")) }}
+{{ if $skipTmux }}
+.config/tmux
+.config/tmux/**
+{{ end }}
 
 {{ if ne .chezmoi.os "darwin" }}
 .config/aerospace
@@ -30,6 +37,9 @@ README.md
 .config/ghostty/**
 {{ end }}
 
+# Keep exact local tmux opt-ins subject to the platform and config checks.
 {{ range (get . "localIgnore" | default (list)) }}
+{{ if not (and $skipTmux (has . (list "!.config/tmux" "!.config/tmux/tmux.conf"))) }}
 {{ . }}
+{{ end }}
 {{ end }}
