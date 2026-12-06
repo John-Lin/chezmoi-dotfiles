@@ -5,6 +5,9 @@
     ci = commit
     st = status
     br = branch
+    undo = reset --soft HEAD^
+    cancel = reset --hard HEAD
+    onmore = commit -a --amend --no-edit
 [color "branch"]
     current = yellow reverse
     local = yellow
