@@ -67,21 +67,12 @@ Run `:Lazy update` on one machine. Lazy writes through the symlink to `nvim-lazy
 
 On other machines, pull the new lockfile with `chezmoi update --apply=false`, then run `:Lazy restore` to use its plugin versions.
 
-## Edit the Tig configuration
+## Edit a managed file
 
-Open the source repository and edit `dot_tigrc`.
+Pass the target path to `chezmoi edit`. For example, to edit `~/.tigrc`:
 
-	cd ~/.local/share/chezmoi
-
-Preview and apply the change.
-
+	chezmoi edit ~/.tigrc
 	chezmoi diff ~/.tigrc
 	chezmoi apply ~/.tigrc
 
-After you check the change in Tig, commit and push it.
-
-	git add dot_tigrc
-	git commit -m "Update Tig configuration"
-	git push
-
-If you edited `~/.tigrc` directly, run `chezmoi re-add ~/.tigrc` before you commit. That command copies the changes to `dot_tigrc`.
+After you verify the change, commit it in the source repository.
