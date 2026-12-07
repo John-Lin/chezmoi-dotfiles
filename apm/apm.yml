@@ -16,10 +16,6 @@ dependencies:
         - skills/productivity/grilling
         - skills/productivity/handoff
         - skills/productivity/writing-for-agents
-    - git: tobi/qmd
-      ref: aa247d0ee2e5dc3b83e1270714c0f06ca94e2514 # v2.9.0
-      skills:
-        - qmd
     # Select individual pstack skills without installing the full plugin.
     - git: cursor/plugins
       path: pstack/skills/tdd
