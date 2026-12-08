@@ -11,7 +11,7 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 | [Ghostty](docs/ghostty.md) | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
 | AeroSpace | Default | Not managed |
 | Borders | Default | Not managed |
-| tmux | Default | Not managed |
+| tmux | Default | Default |
 | Zsh | Default | Not managed |
 | [Neovim](docs/neovim.md) | Default | Default |
 | [Pi instructions](docs/pi.md) | Default | Default |
