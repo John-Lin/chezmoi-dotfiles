@@ -17,7 +17,7 @@ prek.toml
 {{ $isMac := eq .chezmoi.os "darwin" }}
 {{ $skipped := list }}
 {{ if not $isMac }}
-{{ $skipped = list ".zshrc" ".p10k.zsh" ".config/tmux" ".config/aerospace" ".config/borders" }}
+{{ $skipped = list ".zshrc" ".p10k.zsh" ".config/aerospace" ".config/borders" }}
 {{ end }}
 
 {{ if $isMac }}
@@ -35,7 +35,7 @@ prek.toml
 {{ end }}
 {{ end }}
 {{ else }}
-{{ $skipped = append $skipped ".config/ghostty" }}
+{{ $skipped = concat $skipped (list ".config/ghostty" ".config/tmux") }}
 {{ end }}
 
 {{ range $skipped }}
