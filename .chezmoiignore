@@ -35,7 +35,7 @@ prek.toml
 {{ end }}
 {{ end }}
 {{ else }}
-{{ $skipped = concat $skipped (list ".config/ghostty" ".config/tmux") }}
+{{ $skipped = concat $skipped (list ".config/ghostty" ".config/rex" ".config/tmux") }}
 {{ end }}
 
 {{ range $skipped }}

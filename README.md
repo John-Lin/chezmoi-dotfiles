@@ -11,15 +11,14 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 | [Ghostty](docs/ghostty.md) | Default: `config` and `keybindings.conf` | Default: `custom.conf` only |
 | AeroSpace | Default | Not managed |
 | Borders | Default | Not managed |
-| tmux | Default | Default |
+| [tmux](docs/tmux.md) | Default | Default |
+| [Rex](docs/rex.md) | Default | Default |
 | Zsh | Default | Not managed |
 | [Neovim](docs/neovim.md) | Default | Default |
 | [Pi instructions](docs/pi.md) | Default | Default |
 | [APM user manifest](docs/apm.md) | Default | Default |
 
 Default files are managed unless you exclude them with `localIgnore`.
-
-The shared tmux config loads Omarchy's installed defaults when present, then applies the settings from this repository. On macOS and Linux without Omarchy, it uses only the shared settings. Use chezmoi to update the file; `omarchy refresh tmux` replaces it with the Omarchy defaults.
 
 ## Set up a machine
 
