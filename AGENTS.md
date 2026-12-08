@@ -3,6 +3,7 @@
 ## Scope
 
 - Edit the source tree. Apply changes to the real home directory only when asked, and preview them with `chezmoi diff` first, using the README's flags for the platform.
+- Keep this checkout on `main`; `chezmoi update` pulls the checked-out branch. Commit routine changes directly on `main`, overriding any global WIP-branch rule. For multi-step changes that warrant a branch or PR, use a separate `git worktree` and preview with `chezmoi --source <worktree> diff`.
 - The README platform table defines which configurations each OS manages. Update the table and `.chezmoiignore` together. Keep app files non-templated (no `.tmpl`) when only their availability differs by platform. Use `localIgnore` for per-machine exclusions.
 - Add repository-only files to the top block of `.chezmoiignore`. Keep the README focused on chezmoi and keep `docs/` self-contained.
 
