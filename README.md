@@ -12,6 +12,7 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 | AeroSpace | Default | Not managed |
 | Borders | Default | Not managed |
 | tmux | Default | Default |
+| Rex | Default | Default |
 | Zsh | Default | Not managed |
 | [Neovim](docs/neovim.md) | Default | Default |
 | [Pi instructions](docs/pi.md) | Default | Default |
@@ -20,6 +21,8 @@ This repository manages configuration files with [chezmoi](https://www.chezmoi.i
 Default files are managed unless you exclude them with `localIgnore`.
 
 The shared tmux config loads Omarchy's installed defaults when present, then applies the settings from this repository. On macOS and Linux without Omarchy, it uses only the shared settings. Use chezmoi to update the file; `omarchy refresh tmux` replaces it with the Omarchy defaults.
+
+Rex uses a pinned copy of [rex-projects](https://github.com/almonk/rex-projects) to list Git repositories directly under `~/workspace`. The local project list and recent choices in `~/.config/rex/projects.json` are not managed.
 
 ## Set up a machine
 

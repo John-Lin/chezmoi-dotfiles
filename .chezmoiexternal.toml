@@ -1,0 +1,4 @@
+[".config/rex/projects.lua"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/almonk/rex-projects/0838ed4579afa30048c5efdde2171f6a43d637de/projects.lua"
+    checksum.sha256 = "d2ad7b25f5af92b05779d48bef10630da97bfc8de2417c78d74aed7ad4a78427"
