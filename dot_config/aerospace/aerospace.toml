@@ -40,6 +40,9 @@ on-focus-changed = ['move-mouse window-lazy-center']
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
 automatically-unhide-macos-hidden-apps = true
 
+# Keep workspace 0 alive so AeroSpace assigns it to the MSI/secondary monitor on startup and hotplug.
+persistent-workspaces = ['0']
+
 # Possible values: (qwerty|dvorak|colemak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
 [key-mapping]
@@ -161,20 +164,12 @@ automatically-unhide-macos-hidden-apps = true
     end tell
     error "Ladybird private window was not available."' '''
 
-    cmd-shift-m = '''exec-and-forget osascript -e '
-    tell application "Youtube Music"
-        activate
-        reopen
-    end tell'
-    '''
     cmd-shift-o = '''exec-and-forget osascript -e '
     tell application "Logseq"
         activate
         reopen
     end tell'
     '''
-    cmd-shift-x = 'exec-and-forget open -n -a X'
-    cmd-shift-y = 'exec-and-forget open -n -a YouTube'
 
     cmd-shift-slash = '''exec-and-forget osascript -e '
     tell application "1Password"
@@ -264,7 +259,7 @@ automatically-unhide-macos-hidden-apps = true
     shift-down = ['volume set 0', 'mode main']
 
 [workspace-to-monitor-force-assignment]
-0 = ['secondary']
+0 = ['msi', 'secondary']
 
 # [[on-window-detected]]
 # if.app-id = 'com.apple.finder'
